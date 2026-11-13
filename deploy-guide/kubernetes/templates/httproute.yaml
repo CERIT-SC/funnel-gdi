@@ -1,0 +1,42 @@
+{{- if .Values.httpRoute.enabled }}
+# HTTPS traffic to the Funnel API/web UI, attached to the shared Gateway.
+# TLS is terminated by the Gateway, so no Certificate/Secret is needed here.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  parentRefs:
+    - name: {{ .Values.httpRoute.gateway.name }}
+      namespace: {{ .Values.httpRoute.gateway.namespace }}
+      sectionName: {{ .Values.httpRoute.gateway.httpsListener }}
+  hostnames:
+    - {{ .Values.httpRoute.host | quote }}
+  rules:
+    - backendRefs:
+        - name: {{ .Release.Name }}
+          port: 8000
+---
+# Plain HTTP: redirect to HTTPS (the Gateway does not redirect by itself).
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-redirect
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  parentRefs:
+    - name: {{ .Values.httpRoute.gateway.name }}
+      namespace: {{ .Values.httpRoute.gateway.namespace }}
+      sectionName: {{ .Values.httpRoute.gateway.httpListener }}
+  hostnames:
+    - {{ .Values.httpRoute.host | quote }}
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+{{- end }}

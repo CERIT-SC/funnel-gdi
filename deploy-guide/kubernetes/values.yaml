@@ -95,7 +95,7 @@ basicauth:
 # Optional OIDC login for the web UI / API, layered on top of BasicAuth.
 # Leave disabled to get started; enable once you have an OIDC client
 # registered with your identity provider. RedirectURL must end in
-# "/login" and point at the host you set under `ingress` below.
+# "/login" and point at the host you set under `httpRoute` below.
 oidc:
   enabled: false
   url: <https://your-oidc-provider/.well-known/openid-configuration>
@@ -124,10 +124,11 @@ htsget:
 sda:
   serviceurl: ""   # e.g. http://sai-download:8443/
 
-ingress:
-  enabled: true
-  className: nginx
-  annotations:
-    kubernetes.io/tls-acme: "true"
-    cert-manager.io/cluster-issuer: <your-cluster-issuer>   # e.g. letsencrypt-prod
-  host: <funnel.your-domain.example>
+httpRoute:
+  enabled: false
+  host: ""
+  gateway:
+    name: ""
+    namespace: ""
+    httpsListener: websecure
+    httpListener: web
