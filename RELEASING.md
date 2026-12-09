@@ -34,7 +34,7 @@ A version is released only when all of these hold:
 
 | Criterion | Checked by |
 |---|---|
-| CI is green on `master`: unit and component tests including their coverage gate (`COVERAGE_MIN` in `.github/workflows/tests.yaml`, at least 75%), acceptance tests (TES compliance) including their coverage gate (`ACCEPTANCE_COVERAGE_MIN` in `.github/workflows/acceptance.yaml`, at least 50%), Nextflow, documentation site build and links | GitHub Actions |
+| CI is green on `master`: unit and component tests including their coverage gate (`COVERAGE_MIN` in `.github/workflows/tests.yaml`, at least 75%), acceptance tests (TES compliance) including their coverage gate (`ACCEPTANCE_COVERAGE_MIN` in `.github/workflows/acceptance.yaml`, at least 50%), Nextflow, documentation site build and links, license check (all distributed dependencies have a license the policy allows and the [License compliance](https://cerit-sc.github.io/funnel-gdi/dev/gdi/licenses/) page is up to date) | GitHub Actions |
 | `README.md` and `DEPLOYMENT.md` name the version, the Helm chart's `appVersion` matches | `scripts/check-docs-version.sh`, run again by the `Git Tag` workflow, which stops the release otherwise |
 | The documentation has been reviewed against the changes | [Checklist](#release-checklist), step 3 |
 | The platforms listed as "Tested" in `DEPLOYMENT.md` have been re-tested for this version | [Checklist](#release-checklist), step 4 |
@@ -45,7 +45,8 @@ A version is released only when all of these hold:
 |---|---|
 | Git tag `X.Y.Z.N` | https://github.com/CERIT-SC/funnel-gdi/tags |
 | GitHub Release with the release notes of the version (generated from the merged pull requests, plus the upstream base and upgrade notes) and links to its documentation | https://github.com/CERIT-SC/funnel-gdi/releases |
-| Container image, linux/amd64 and linux/arm64 | `ghcr.io/cerit-sc/funnel-gdi:X.Y.Z.N` |
+| Container image, linux/amd64 and linux/arm64, with an SPDX SBOM attached | `ghcr.io/cerit-sc/funnel-gdi:X.Y.Z.N` |
+| License compliance summary of the version | `https://cerit-sc.github.io/funnel-gdi/X.Y.Z.N/gdi/licenses/` |
 | Helm chart (`appVersion: "X.Y.Z.N"`) | `deploy-guide/kubernetes` at the tag |
 | Documentation of the version | `https://cerit-sc.github.io/funnel-gdi/X.Y.Z.N/` (and `latest/` for the newest release); the repository documents at the tag |
 

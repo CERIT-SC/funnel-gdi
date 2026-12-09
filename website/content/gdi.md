@@ -31,6 +31,7 @@ outputs and tracks their state and logs.
 | Find out why a task failed | [Troubleshooting for users](/gdi/deployment/#troubleshooting-for-users) |
 | Ask a question or report a bug | [Getting help](/gdi/deployment/#getting-help) |
 | Report a security issue | [Security policy](/gdi/security/) |
+| Check the licenses of funnel-gdi and its dependencies | [License compliance](/gdi/licenses/) |
 | Learn the task API and the backends | [Docs](/docs/) (upstream reference) |
 
 ## What the fork adds
@@ -53,6 +54,7 @@ The complete list with source files and tests is in [GDI features](/gdi/features
 | **Supported and tested platforms** | [Supported and tested platforms](/gdi/deployment/#supported-and-tested-platforms): manually tested platforms with versions and date (Kubernetes, the web dashboard in Chromium), the supported browsers (Chrome 64 or newer), CI-tested components, components that are built but not tested, and unsupported backends. Pages about unsupported backends are marked as such. |
 | **Deployment guidelines and system requirements** | [Deployment guide](/gdi/deployment/): three deployment options, [minimum resources, storage, network and software requirements](/gdi/deployment/#system-requirements), upgrade and rollback, production checklist and troubleshooting. |
 | **End-user troubleshooting and support** | [Troubleshooting for users](/gdi/deployment/#troubleshooting-for-users): what each task state means, how to read a task's logs, and the common problems with their causes and fixes. [Getting help](/gdi/deployment/#getting-help): GitHub issue templates for bugs and questions, what to include, and the separate route for security issues. Operators have their own [Troubleshooting](/gdi/deployment/#troubleshooting) table. |
+| **License compliance assessment** | [License compliance](/gdi/licenses/): funnel-gdi's license, the license policy, every Go module and npm package that funnel-gdi distributes with its license, and how to get the SBOM of a release image. The page is generated from the dependencies in the repository (`make licenses`), and CI fails when it is out of date or a dependency has a license the policy does not allow. |
 | **Release policy** | [Release policy](/gdi/release-policy/): version numbering, when releases are made, release criteria, what each release contains, which versions are supported and for how long, compatibility between versions, and the release checklist. |
 
 Pages under [Docs](/docs/) come from the upstream Funnel documentation and are
