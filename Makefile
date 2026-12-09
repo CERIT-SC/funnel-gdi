@@ -224,6 +224,23 @@ webdash: webdash-deps
 webdash-deps:
 	@go install github.com/go-bindata/go-bindata/go-bindata@v3.1.2+incompatible
 
+# Write the license compliance summary (website/content/gdi/licenses.md) and
+# check the licenses of the dependencies against the policy (scripts/licenses).
+# The web dashboard packages are installed into a copy in build/licenses, as
+# npm would rewrite webdash/yarn.lock.
+LICENSES_NPM_DIR := build/licenses/webdash
+licenses: licenses-npm
+	@go run ./scripts/licenses -npm $(LICENSES_NPM_DIR)
+
+# As licenses, but fail when the summary is out of date instead of writing it (CI).
+licenses-check: licenses-npm
+	@go run ./scripts/licenses -npm $(LICENSES_NPM_DIR) -check
+
+licenses-npm:
+	@mkdir -p $(LICENSES_NPM_DIR)
+	@cp webdash/package.json webdash/package-lock.json $(LICENSES_NPM_DIR)/
+	@cd $(LICENSES_NPM_DIR) && npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund --loglevel=error
+
 # Build binaries for all OS/Architectures
 snapshot: release-dep
 	@goreleaser \
@@ -286,4 +303,4 @@ website-dev: website
 clean:
 	@rm -rf ./bin ./pkg ./test_tmp ./build ./buildtools
 
-.PHONY: proto proto-lint website website-versions docker webdash build debug
+.PHONY: proto proto-lint website website-versions docker webdash build debug licenses licenses-check licenses-npm

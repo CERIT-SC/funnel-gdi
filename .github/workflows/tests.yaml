@@ -29,6 +29,23 @@ jobs:
           # https://github.com/golangci/golangci-lint/releases/tag/v2.11.4
           version: v2.11.4
 
+  # The licenses of the distributed dependencies must be allowed by the policy
+  # and the license compliance summary (website/content/gdi/licenses.md) must
+  # be up to date; see scripts/licenses. Uses the runner's Node.js and npm.
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Set up Go 1.x
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+
+      - name: Check licenses
+        run: make licenses-check
+
   unitTest:
     runs-on: ubuntu-latest
     permissions:
